@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I'd improve Brave: a PM case study by Vedansh</title>
+<meta name="description" content="A product management case study: keeping new Brave users past their first month with Site Fix, a profile picker and a one-tap search toggle.">
+<style>
+:root{--ink:#1B1C22;--ink2:#4A4B56;--mute:#6B6C76;--bg:#FFFFFF;--soft:#F3F3F5;--tint:#FFE3D8;--acc:#C23A14;--acc2:#FB542B;--line:#DDDDE2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--acc)}a:hover{color:#8A3008}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--ink);color:#fff;padding:72px 0 64px}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}
+.hero p{color:#C9CAD3;font-size:19px;max-width:640px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.primary{background:var(--acc);color:#fff}.btn.primary:hover{background:#A3300F;color:#fff}
+.btn.ghost{border:1px solid #4A4B56;color:#fff}.btn.ghost:hover{border-color:#FF8A66;color:#fff}
+nav.toc{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav.toc .wrap{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-top:12px;padding-bottom:12px;font-size:15px}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:19px;color:var(--ink2);max-width:760px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--soft);border-radius:14px;padding:22px}
+.card.tint{background:var(--tint)}
+.card.dark{background:var(--ink);color:#fff}
+.card p{margin:0;color:var(--ink2)}.card.dark p{color:#C9CAD3}
+.num{font-size:40px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.tint .num,.tint .n{color:var(--acc)}
+.n{font-weight:700;color:var(--mute);font-size:14px}
+.tag{display:inline-block;padding:3px 12px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--acc)}
+.tag.later{background:var(--ink2)}.tag.skip{background:#7A7B85}
+.label{font-size:13px;font-weight:700;letter-spacing:.08em;color:#FF8A66;text-transform:uppercase}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:620px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:none}
+td.pick{color:var(--acc);font-weight:600}
+.bar{display:grid;grid-template-columns:150px 1fr 40px;align-items:center;gap:12px;margin:8px 0;font-size:15px}
+.bar span:nth-child(2){height:22px;background:var(--acc);border-radius:4px}
+.bar.lead span:nth-child(2){background:var(--acc2)}
+.bar.lead span:first-child{font-weight:700}
+.steps{counter-reset:s}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:15px;font-weight:600;margin-top:8px}
+ul.clean{padding-left:20px;margin:8px 0 0}ul.clean li{margin:4px 0}
+.pitch{font-size:21px;line-height:1.55;max-width:780px;color:#fff}
+.small{font-size:14px;color:var(--mute)}
+footer{padding:32px 0 48px;font-size:14px;color:var(--mute)}
+@media (max-width:560px){.bar{grid-template-columns:110px 1fr 36px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<p class="label" style="margin:0 0 12px">PM case study · December 2026</p>
+<h1>How I'd improve Brave</h1>
+<p>Brave is great at getting new users, but not at keeping them. My idea, Site Fix, repairs broken pages without switching off protection, so people who switched for "no ads" don't give up in their first month.</p>
+<div class="cta">
+<a class="btn primary" href="./prototype/">Try the clickable prototype</a>
+<a class="btn ghost" href="./Brave-PM-case-study.pptx" download>Download the slides (.pptx)</a>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#why">Why Brave</a><a href="#data">Brave today</a><a href="#goal">Goal and user</a><a href="#pain">Pain points</a><a href="#priority">Prioritising</a><a href="#ideas">Ideas</a><a href="#sitefix">Site Fix</a><a href="#prototype">Prototype</a><a href="#metrics">Metrics</a><a href="#risks">Risks and rollout</a>
+</div></nav>
+
+<main>
+<section id="why"><div class="wrap">
+<h2>Why Brave is my favorite product</h2>
+<div class="grid g2">
+<div class="card dark"><p style="font-size:20px;color:#fff">I was tired of ads on YouTube and Hotstar, and I didn't want to pay for a subscription on every site. <strong style="color:#FF8A66">Brave fixed that the day I installed it.</strong></p><p style="margin-top:14px;font-size:18px">I use it every day, so I also see where it breaks. That's why I wanted to improve it.</p></div>
+<div class="grid" style="gap:12px">
+<div class="card"><h3>Nothing to set up</h3><p>Ad and tracker blocking is on from the start.</p></div>
+<div class="card"><h3>More private than Chrome</h3><p>Blocks trackers and fingerprinting by default.</p></div>
+<div class="card"><h3>Clean, familiar UI</h3><p>Built on Chromium, so Chrome habits and extensions carry over.</p></div>
+</div>
+</div>
+</div></section>
+
+<section id="data"><div class="wrap">
+<h2>Brave is great at getting users, not at keeping them</h2>
+<div class="grid g4">
+<div class="card"><div class="num">133.7M</div><p>monthly users, November 2026</p></div>
+<div class="card"><div class="num">55M</div><p>people use it on a typical day</p></div>
+<div class="card tint"><div class="num">0.42</div><p>daily ÷ monthly users, flat all year</p></div>
+<div class="card"><div class="num">~1%</div><p>share of desktop browsing</p></div>
+</div>
+<p class="lead" style="margin-top:24px"><strong style="color:var(--ink)">What I take from this:</strong> growth comes from new installs, but daily use per user hasn't moved. So the lever is keeping new users, not finding more of them.</p>
+<p class="small">Sources: <a href="https://brave.com/blog/100m-mau/">Brave</a>, <a href="https://piunikaweb.com/2026/12/05/brave-monthly-users-133-million-growth-accelerates-november-2026/">PiunikaWeb</a>, <a href="https://ppc.land/brave-search-gains-a-spot-on-chromes-engine-list-at-2-46-billion-queries/">PPC Land</a>, StatCounter via <a href="https://bitsfrombytes.com/web-browser-market-share/">Bits From Bytes</a>.</p>
+</div></section>
+
+<section id="goal"><div class="wrap">
+<h2>My goal, and who I'm building for</h2>
+<div class="grid g2">
+<div class="card dark"><p class="label" style="margin:0 0 8px">Goal</p><h3 style="font-size:26px;color:#fff;margin-bottom:16px">Keep more new users past their first month</h3>
+<p><strong style="color:#FF8A66">Rule:</strong> no fix may weaken privacy<br><strong style="color:#FF8A66">Measured by:</strong> 30-day retention of new installs<br><strong style="color:#FF8A66">In scope:</strong> the browser on desktop and Android</p></div>
+<div class="card"><h3 style="font-size:24px">Rahul, 22</h3><p>College student, just switched from Chrome</p>
+<ul class="clean"><li>Watches YouTube and Hotstar every day</li><li>Sick of ads, won't pay for every subscription</li><li>Not techy: when a site breaks, he doesn't know what to do</li><li>Used to Chrome's profile picker and Google search</li></ul></div>
+</div>
+</div></section>
+
+<section id="pain"><div class="wrap">
+<h2>Eight pain points I found</h2>
+<p class="lead">From reviews, forums, my own use, and friends and family who use Brave. The first two are the ones that make people leave.</p>
+<div class="grid g4" style="margin-top:20px">
+<div class="card tint"><div class="n">01</div><h3>Sites break</h3><p>The only fix is turning Shields off for the whole site.</p></div>
+<div class="card tint"><div class="n">02</div><h3>Ad-blocker walls</h3><p>Sites lock you out until you turn blocking off.</p></div>
+<div class="card"><div class="n">03</div><h3>Account switching</h3><p>Brave opens the last profile; no picker like Chrome.</p></div>
+<div class="card"><div class="n">04</div><h3>Search default</h3><p>Hard to switch to Google, but the default earns money.</p></div>
+<div class="card"><div class="n">05</div><h3>Feels bloated</h3><p>Wallet, Rewards, Leo, News and VPN all on by default.</p></div>
+<div class="card"><div class="n">06</div><h3>Brave's own ads</h3><p>New-tab ads sit oddly next to "we block ads".</p></div>
+<div class="card"><div class="n">07</div><h3>Leo is irritating</h3><p>Slow, weak answers, and the free tier runs out fast.</p></div>
+<div class="card"><div class="n">08</div><h3>Flat engagement</h3><p>New users aren't turning into daily users.</p></div>
+</div>
+</div></section>
+
+<section id="priority"><div class="wrap">
+<h2>Broken sites lead, even without the top score</h2>
+<div class="grid g2">
+<div><p class="small" style="margin-top:0">RICE score by pain point (my estimates): Reach × Impact × Confidence ÷ Effort</p>
+<div role="img" aria-label="RICE scores: Default search 7.2, Brave's own ads 6.0, Clutter 5.6, Sites break 5.4, Account switching 4.2, Ad-blocker walls 3.3, Flat engagement 1.3, Leo 0.4">
+<div class="bar"><span>Default search</span><span style="width:100%"></span><span>7.2</span></div>
+<div class="bar"><span>Brave's own ads</span><span style="width:83%"></span><span>6.0</span></div>
+<div class="bar"><span>Clutter</span><span style="width:78%"></span><span>5.6</span></div>
+<div class="bar lead"><span>Sites break</span><span style="width:75%"></span><span>5.4</span></div>
+<div class="bar"><span>Account switching</span><span style="width:58%"></span><span>4.2</span></div>
+<div class="bar"><span>Ad-blocker walls</span><span style="width:46%"></span><span>3.3</span></div>
+<div class="bar"><span>Flat engagement</span><span style="width:18%"></span><span>1.3</span></div>
+<div class="bar"><span>Leo</span><span style="width:6%"></span><span>0.4</span></div>
+</div></div>
+<div class="card"><h3>Why not just take the top score?</h3>
+<ul class="clean"><li>The search toggle and Brave's own ads score high because they're cheap, but both touch revenue.</li><li>Broken sites hit almost every new user and break the reason they switched.</li><li><strong style="color:var(--acc)">So I lead with broken sites, and ship the cheap wins alongside.</strong></li></ul></div>
+</div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+<h2>A few ideas for every problem, then one pick</h2>
+<div class="table"><table>
+<thead><tr><th>Problem</th><th>Ideas I considered</th><th>My pick</th></tr></thead>
+<tbody>
+<tr><td>Sites break</td><td>Faster filter fixes · quietly relax blocking · compatibility mode</td><td class="pick">Site Fix: step-by-step repair</td></tr>
+<tr><td>Ad-blocker walls</td><td>Hide Brave from wall scripts · pay the site with Rewards</td><td class="pick">Allow ads on this site only</td></tr>
+<tr><td>Account switching</td><td>Toolbar switcher · open some sites in a set profile</td><td class="pick">Profile picker on launch</td></tr>
+<tr><td>Search default</td><td>Choice screen at setup · "Try on Google" button</td><td class="pick">One-tap search toggle</td></tr>
+<tr><td>Clutter</td><td>Simple-mode switch · show features only when relevant</td><td class="pick">Calmer first run</td></tr>
+<tr><td>Leo</td><td>Better free model · sources and thumbs up/down</td><td>Later: faster, less pushy Leo</td></tr>
+<tr><td>Brave's own ads</td><td>Frequency caps · ads only for Rewards users</td><td>Later: fewer takeover ads</td></tr>
+</tbody></table></div>
+<div class="grid g3" style="margin-top:24px">
+<div class="card"><span class="tag">NOW</span><ul class="clean"><li><strong>Site Fix</strong>, the main bet</li><li><strong>Allow ads on this site only</strong>, part of Site Fix</li><li><strong>One-tap search toggle</strong></li><li><strong>Calmer first run</strong></li><li><strong>Profile picker on launch</strong></li></ul></div>
+<div class="card"><span class="tag later">LATER</span><ul class="clean"><li><strong>Fewer new-tab ads</strong>: needs a revenue review</li><li><strong>Faster, less pushy Leo</strong>: costly to run better models</li></ul></div>
+<div class="card"><span class="tag skip">SKIP</span><ul class="clean"><li><strong>Choice screen at setup</strong>: a toggle is always one tap away</li><li><strong>Quietly relaxing protection</strong>: users stop trusting Brave</li></ul></div>
+</div>
+</div></section>
+
+<section id="sitefix"><div class="wrap">
+<h2>Site Fix: repair the page, keep the protection</h2>
+<div class="grid g4 steps">
+<div class="card step"><h3>Notice</h3><p>A payment button does nothing, a video stays blank, or a wall appears. A "Page not working?" button shows up.</p></div>
+<div class="card tint step"><h3>Fix in small steps</h3><p>Try the gentlest fix first, then the next. Reload and ask "Is it working now?" each time.</p></div>
+<div class="card step"><h3>Remember for that site</h3><p>The fix applies to one site only, and Brave says in plain words what it changed.</p></div>
+<div class="card step"><h3>Learn from everyone</h3><p>With consent, anonymous fix reports let Brave ship the fix to all users.</p></div>
+</div>
+<div class="card dark" style="margin-top:16px"><p style="color:#fff"><strong style="color:#FF8A66">Ad-blocker wall?</strong> Site Fix first tries to get past it quietly. If the wall stays, it offers "Allow ads on this site only". The site gets its ads; trackers stay blocked. Turning Shields fully off is always the last resort.</p></div>
+</div></section>
+
+<section id="prototype"><div class="wrap">
+<h2>What it looks like in the prototype</h2>
+<p class="lead">New features carry an orange NEW tag. <a href="./prototype/">Open the clickable prototype</a> and try Site Fix on the demo shop.</p>
+<div class="grid g2" style="margin-top:20px">
+<figure><img src="img/shopfix.jpg" alt="Brave's Shields panel open on a broken checkout page, showing Site Fix trying step 2 of 4"><figcaption>Broken checkout: smallest fix first</figcaption></figure>
+<figure><img src="img/news.jpg" alt="A news site's ad-blocker wall with the Shields panel offering Allow ads on this site only"><figcaption>Ad-blocker wall: allow ads on this site only</figcaption></figure>
+<figure><img src="img/picker.jpg" alt="A Who's browsing screen with Personal, Work and Guest profiles"><figcaption>Profile picker when Brave opens</figcaption></figure>
+<figure><img src="img/newtab.jpg" alt="The new tab page with a Brave Search and Google toggle above the search box"><figcaption>One-tap Brave Search / Google toggle</figcaption></figure>
+</div>
+</div></section>
+
+<section id="metrics"><div class="wrap">
+<h2>How I'd know it worked</h2>
+<div class="grid g2">
+<div class="card dark"><p class="label" style="margin:0 0 8px">North star</p><h3 style="font-size:24px;color:#fff">30-day retention of new installs</h3><div class="num" style="color:#FF8A66;font-size:52px;margin-top:12px">+3 pts</div><p>vs. users without Site Fix, in an A/B test</p></div>
+<div class="table"><table style="min-width:0">
+<thead><tr><th>Type</th><th>Metric</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Primary</td><td>Broken pages fixed without Shields fully off</td><td>70%</td></tr>
+<tr><td>Primary</td><td>Churn among users who hit a broken page</td><td>−15%</td></tr>
+<tr><td>Secondary</td><td>Crowd-sourced fixes shipped per month</td><td>2x today</td></tr>
+<tr><td class="pick">Guardrail</td><td>Page loads with Shields fully off</td><td>Must not rise</td></tr>
+<tr><td class="pick">Guardrail</td><td>Opt-ins to Rewards and Leo after a calmer first run</td><td>≤10% drop</td></tr>
+</tbody></table></div>
+</div>
+<p class="small">Targets are my starting guesses; in the job I'd set them from Brave's real baselines. If retention doesn't move, I'd check usage first, then whether fixes actually work, then talk to users.</p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+<h2>Risks, and how I'd roll it out</h2>
+<div class="grid g2">
+<div class="grid" style="gap:12px">
+<div class="card"><h3>Sites fake "breakage" to unblock trackers</h3><p>Fixes are per site; crowd fixes need many reports and a review.</p></div>
+<div class="card"><h3>People still turn Shields fully off</h3><p>Only offered after smaller fixes fail, and tracked as a guardrail.</p></div>
+<div class="card"><h3>Hiding features cuts revenue</h3><p>Hide, don't remove; watch opt-ins.</p></div>
+</div>
+<div class="card"><h3 style="margin-bottom:12px">Rollout</h3>
+<ul class="clean"><li><strong>Months 1–2:</strong> Nightly and Beta users; tune when the button appears</li><li><strong>Month 3:</strong> A/B test on 10% of new desktop installs</li><li><strong>Month 4:</strong> Android, where people give up most</li><li><strong>Months 5–6:</strong> everyone, if the guardrails hold</li></ul>
+<p style="margin-top:14px"><strong>With only two engineers:</strong> ship just the button with the two or three most common fixes, desktop only, and add the ad-wall option once it moves retention.</p></div>
+</div>
+</div></section>
+
+<section style="background:var(--ink);border:none"><div class="wrap">
+<p class="label" style="margin:0 0 12px">The 30-second version</p>
+<p class="pitch">My goal is keeping new Brave users past their first month. The biggest reason they leave is broken sites, so they turn Shields off or quit. Site Fix repairs the page one small step at a time without dropping privacy. A profile picker and a one-tap Google toggle help people coming from Chrome. I'd measure it with 30-day retention.</p>
+<div class="cta" style="margin-top:24px"><a class="btn primary" href="./prototype/">Try the prototype</a><a class="btn ghost" href="./Brave-PM-case-study.pptx" download>Download the slides</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">A personal case study by Vedansh. Not affiliated with or endorsed by Brave Software. Figures are public estimates; scores and targets are my own.</div></footer>
+</body>
+</html>
