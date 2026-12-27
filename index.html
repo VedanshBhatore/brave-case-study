@@ -39,14 +39,14 @@ ol{padding-left:1.4rem;margin:0 0 1.2rem}li{margin-bottom:.55rem;padding-left:.3
 <p class="by">Vedansh Bhatore, December 2026. You can <a href="./prototype/">click through the prototype</a> or <a href="./Brave-PM-case-study.pptx" download>download the slides</a>.</p>
 
 <p class="first">I installed Brave because I was tired of ads on YouTube and Hotstar, and I wasn't going to pay for a subscription on every site. It worked the same day. I've used it daily since then, so I also know where it gets annoying.</p>
-<p>This is what I'd work on first if I were a PM there, and what I'd leave alone.</p>
+<p>So here's what I would fix if I worked there.</p>
 
-<h2>More people install it. They don't open it more.</h2>
+<h2>Installs are growing, daily use isn't</h2>
 <p>Brave passed <a href="https://brave.com/blog/100m-mau/">100 million monthly users</a> in September 2025. On a normal day about 42 in every 100 of them opened it. By November 2026 it had <a href="https://piunikaweb.com/2026/12/05/brave-monthly-users-133-million-growth-accelerates-november-2026/">133.7 million</a>, and the daily figure was about 41 in every 100.</p>
-<p>So installs aren't the problem. I'd work on the first month, when someone who came for "no ads" decides whether to stay.</p>
+<p>So people are coming, but they aren't using it any more than before. That's why I looked at the first month after someone installs it.</p>
 
-<h2>What gets in the way</h2>
-<p>I wrote down everything that bothers me, then added complaints from app reviews, forums, and friends and family who use it. I ended up with eight, and scored each one: how many people it hits, how badly, how sure I am, divided by the work.</p>
+<h2>What I don't like about it</h2>
+<p>I started with things that bother me, then read app reviews and forums, and asked friends and family who use it. That gave me eight problems. I scored them with RICE, which is reach, impact and confidence, divided by effort.</p>
 <aside>Leo came last, but my sister would put it first. She finds it really irritating.</aside>
 <table class="score">
 <tr><td>Hard to switch search to Google</td><td>7.2</td></tr>
@@ -58,8 +58,8 @@ ol{padding-left:1.4rem;margin:0 0 1.2rem}li{margin-bottom:.55rem;padding-left:.3
 <tr><td>New users don't become daily users</td><td>1.3</td></tr>
 <tr><td>Leo, the AI assistant</td><td>0.4</td></tr>
 </table>
-<p>I picked the fourth one. The top two are cheap to change, which is why they score so well, but both are how Brave earns money. I wouldn't touch those in my first month at a company.</p>
-<p>A broken site is worse than an ugly new tab. You switched because Brave blocks things, and now the blocking is what stops you paying for something. All you can do is turn Shields off for the whole site, or go back to Chrome.</p>
+<p>I still picked the fourth one. The top two only score high because they're easy to change, and both of them are how Brave makes money. I don't think a new PM should start there.</p>
+<p>Also, people install Brave because it blocks things. If that same blocking breaks a payment page, they'll turn Shields off for the whole site or just open Chrome. If it keeps happening, they'll stop using Brave.</p>
 
 <h2>Site Fix</h2>
 <p>When a page looks broken, a small "Page not working?" button shows up in the address bar. Click it and Brave tries the smallest change first, reloads, and asks if it's working now. If it isn't, it tries the next one.</p>
@@ -70,20 +70,20 @@ ol{padding-left:1.4rem;margin:0 0 1.2rem}li{margin-bottom:.55rem;padding-left:.3
 <h2>Two small things for people coming from Chrome</h2>
 <aside>Switching between accounts was the first thing on my own list.</aside>
 <p>Chrome asks who's browsing when you have more than one profile. Brave opens the last one. I'd copy Chrome here.</p>
-<p>I'd also put a Brave Search and Google switch on the new tab. Brave Search stays the default, so most of that money stays. Some searches will move to Google, but someone who uninstalls Brave earns it nothing.</p>
+<p>I'd also put a Brave Search and Google switch on the new tab. Brave Search stays the default, so most of that money stays. Some searches will move to Google, but if the person uninstalls Brave, it loses all of them.</p>
 <figure class="two"><img src="img/picker.jpg" width="1280" height="800" alt="A screen asking who is browsing, with Personal, Work and Guest"><img src="img/newtab.jpg" width="1280" height="800" alt="A new tab with a switch between Brave Search and Google above the search box"></figure>
 
-<h2>What I'd say no to</h2>
-<p>Quietly loosening the blocking so fewer sites break. It would work, and nobody would notice for a while. When they did, Brave would lose the one reason people trust it.</p>
-<p>A better Leo can wait too. Good models cost a lot to run, and nobody leaves a browser over its chatbot. Sorry to my sister.</p>
+<h2>What I wouldn't do</h2>
+<p>Brave could just block a bit less, and then fewer sites would break. But blocking is the reason people use it, so I wouldn't do that without telling them.</p>
+<p>I'd leave Leo for later too. Better AI models are expensive to run, and I don't think people leave a browser because the chatbot is bad. My sister may not agree.</p>
 
 <h2>How I'd know if it worked</h2>
 <p>I'd give Site Fix to 10% of new installs and compare them with everyone else. The number I care about is how many are still using Brave after 30 days. I'd hope for three points more.</p>
-<p>I'd also watch how often people switch Shields off completely. If that goes up, I've made it easier to give up protection, which is the opposite of the plan, and I'd stop.</p>
+<p>I'd also watch how often people switch Shields off completely. If that goes up, Site Fix is doing the opposite of what I wanted, and I'd stop it.</p>
 <p>With only two engineers, I'd ship just the button and the two or three most common fixes, on desktop.</p>
 
 <h2>What I'm not sure about</h2>
-<p>The scores are my own guesses. Reviews and forums are full of people who are already angry, so I may be overrating broken sites. The first thing I'd ask Brave for is how many new users switch Shields off in week one. If it's hardly anyone, I picked the wrong problem.</p>
+<p>The scores are my own guesses. Also, people mostly write reviews when they're angry, so broken sites may look like a bigger problem than they are. The first thing I'd ask Brave for is how many new users switch Shields off in week one. If very few do, I picked the wrong problem.</p>
 
 <p class="end">This is my own case study. I don't work with Brave Software. I've also looked at <a href="https://leetcode-case-study.vercel.app/">why beginners might quit LeetCode</a> and <a href="https://close-friends-case-study.vercel.app/">how to measure Close Friends</a>.</p>
 </main>

@@ -1,9 +1,7 @@
-# How I'd improve Brave: a PM case study
+# Brave case study
 
-A product management case study on keeping new Brave users past their first month.
+What I'd fix in Brave, my favourite browser. By Vedansh Bhatore.
 
-- `index.html`: the case study
-- `prototype/`: clickable prototype of Site Fix, the profile picker and the search toggle
-- `Brave-PM-case-study.pptx`: the slides
+Live: https://brave-case-study.vercel.app/
 
-Static site, no build step. Deployed on Vercel. Not affiliated with Brave Software.
+Plain HTML, no build step. Prototype is in `prototype/`. I don't work with Brave.
